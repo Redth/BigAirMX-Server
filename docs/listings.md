@@ -1,6 +1,6 @@
-# Server directory preview
+# Server directory
 
-The directory is an optional feature for compatible test builds. The public directory service has not launched. Hosting games, opening an invitation and using Race control work independently of it.
+The directory is an optional feature for compatible test builds. The [server directory](https://bigairmx-servers.web.app/) shows recently active, approved hosts. The official [Race control](https://bigairmx-control.web.app/) only manages rooms on the official host. Hosting games, opening an invitation and using Race control work independently of it.
 
 1. Ask the directory operator to enroll your DNS name and port with a public server name and region. Verify control of that name privately. Keep the enrollment key separate from web and game keys. Never post credentials in an issue.
 2. On a compatible image, enable [Race control](race-control.md). Add `RIDE_DIRECTORY_KEY` to your protected environment file and append `-f compose.directory.yaml` to the Compose file list. Apply during an idle period. The key is scoped to the enrolled host and port. Treat Docker admin access as access to this key.
