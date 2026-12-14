@@ -1,0 +1,29 @@
+services:
+  ride:
+    image: ${RIDE_IMAGE:?Set RIDE_IMAGE to the private registry image digest}
+    restart: unless-stopped
+    command: ["--bind", "0.0.0.0", "--tls"]
+    environment:
+      RIDE_TLS_HOST: "${RIDE_TLS_HOST:?Set the DNS hostname from your invitations}"
+      RIDE_INVITE_HASHES: "${RIDE_INVITE_HASHES:?Set the playtest invite digests}"
+    volumes:
+      - identity:/app/state
+    ports:
+      - "${RIDE_BIND:-127.0.0.1}:36840:36840/tcp"
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: 1.0
+    mem_limit: 768m
+    pids_limit: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+volumes:
+  identity:

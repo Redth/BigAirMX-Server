@@ -1,0 +1,11 @@
+# Optional override. Keep the HTTP endpoint on the Docker host's loopback interface.
+services:
+  ride:
+    environment:
+      RIDE_WEB_CONTAINER: "1"
+      RIDE_WEB_PORT: "8080"
+      RIDE_WEB_ORIGIN: "${RIDE_WEB_ORIGIN:-http://127.0.0.1:38080}"
+      RIDE_WEB_ADMIN: "${RIDE_WEB_ADMIN:?Set the admin web key digest}"
+      RIDE_WEB_RIDERS: "${RIDE_WEB_RIDERS:-}"
+    ports:
+      - "127.0.0.1:38080:8080/tcp"

@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+*.bamxinvite*
+*.ridekey*
+*.pfx
+*.key
+private/
+__pycache__/

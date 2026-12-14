@@ -1,0 +1,6 @@
+# Optional. Keep the same port number and bind address as the game stream.
+services:
+  ride:
+    command: ["--bind", "0.0.0.0", "--tls", "--udp-poses"]
+    ports:
+      - "${RIDE_BIND:-127.0.0.1}:36840:36840/udp"
