@@ -2,5 +2,6 @@
 services:
   ride:
     environment:
+      RIDE_DIRECTORY_DESCRIPTION: "${RIDE_DIRECTORY_DESCRIPTION:-}"
       RIDE_DIRECTORY_URL: "https://bigairmx-servers.web.app"
       RIDE_DIRECTORY_KEY: "${RIDE_DIRECTORY_KEY:?Supply the private enrollment key for this host}"
