@@ -1,0 +1,5 @@
+# Preview. Requires a directory-capable private server image and Race control.
+services:
+  ride:
+    environment:
+      RIDE_DIRECTORY_KEY: "${RIDE_DIRECTORY_KEY:?Supply the private enrollment key for this host}"

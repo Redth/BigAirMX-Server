@@ -45,3 +45,5 @@ Use Docker Compose v2 or later, Python 3 and a POSIX shell. Obtain the image ref
 5. Check health with `ride_compose ps`. Stop with `ride_compose down`. Keep the identity volume. A restart ends all rooms.
 
 The example binds to loopback. [Hosting and updates](docs/hosting.md) covers DNS, exposure, revocation and backups. [Race control](docs/race-control.md) adds an optional browser admin and rider portal. [Example variables](.env.example) list the available settings.
+
+In desktop builds with the server picker, choose **Multiplayer → Open invite** to save a server without a launch argument. The game remembers the file location. Choose **Change server** to switch hosts. The [server directory preview](docs/listings.md) has a separate opt-in and approval process.
