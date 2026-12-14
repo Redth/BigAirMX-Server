@@ -5,7 +5,6 @@ services:
       RIDE_WEB_CONTAINER: "1"
       RIDE_WEB_PORT: "8080"
       RIDE_WEB_ORIGIN: "${RIDE_WEB_ORIGIN:-http://127.0.0.1:38080}"
-      RIDE_WEB_ADMIN: "${RIDE_WEB_ADMIN:?Set the admin web key digest}"
-      RIDE_WEB_RIDERS: "${RIDE_WEB_RIDERS:-}"
+      RIDE_WEB_ACCOUNTS: "${RIDE_WEB_ACCOUNTS:?Generate local accounts with web-users.py}"
     ports:
       - "127.0.0.1:38080:8080/tcp"

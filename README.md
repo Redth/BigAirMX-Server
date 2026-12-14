@@ -10,7 +10,7 @@ New TLS servers default to invite-only. On a compatible image, sign in to **Race
 
 - For a listed server, select **Multiplayer → Browse directory → Join as guest** in a compatible game. Listing is a separate opt-in.
 - For an unlisted server, copy the complete `bamx://` address from Game access or the public startup log. Paste it into Multiplayer and choose **Add server**. The address contains the hostname, port and TLS certificate fingerprint. Share it through a trusted channel. Replace saved addresses after a certificate change.
-- Invites still work. Use your matching invitation to claim a web reservation. Guests can join a private room with its code after the owner joins. Race control still requires a separate web key.
+- Invites still work. Use the private host code to claim a web reservation. Guests can join a private room with its code after the owner joins. Race Control requires a separate sign-in.
 - **Require invites** disconnects all guests immediately. Invited riders can stay. Revoking a rider's invitation alone still allows them to return as a guest while public access is on.
 
 For a new server without a web console, set `RIDE_PUBLIC=1` in the Compose environment file before starting it. A public-only server can omit `RIDE_INVITE_HASHES`. Keep `RIDE_TLS_HOST`, the private image reference and the identity volume. The Docker host binding and firewall still determine reachability. Race control saves changes in the identity volume and they take precedence over the environment on restart. With no invites configured, switching off guests leaves access closed until an admin reopens it or you configure invitations.
