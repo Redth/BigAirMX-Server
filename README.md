@@ -1,10 +1,21 @@
 # Big Air MX Server
 
-Host invite-only rides for friends. A server can run Practice, timed laps, Freestyle and races in separate rooms. Each room holds two to eight riders. Room hosts can use codes or show rooms to other invited riders on the same server.
+Host public or invite-only rides. A server can run Practice, timed laps, Freestyle and races in separate rooms. Each room holds two to eight riders. Room hosts can use codes or show rooms to other riders on the same server.
 
 **Private playtest.** This repository contains the deployment kit. The server image and compatible desktop player require separate access from the game team. There is no public image to pull or build here. The MIT license covers the files in this repository. The game, container image and tracks are distributed separately.
 
-## Start a local server
+## Public access
+
+New TLS servers default to invite-only. On a compatible image, sign in to **Race control** as admin and open **Game access → Allow public access**. Confirm to allow anyone with the server address to connect, create rooms and ride. Public access uses server bandwidth and capacity. The server limits guest connections to 16. A guest has no persistent rider identity. Removing a guest disconnects that session and they can reconnect.
+
+- For a listed server, select **Multiplayer → Browse directory → Join as guest** in a compatible game. Listing is a separate opt-in.
+- For an unlisted server, copy the complete `bamx://` address from Game access or the public startup log. Paste it into Multiplayer and choose **Add server**. The address contains the hostname, port and TLS certificate fingerprint. Share it through a trusted channel. Replace saved addresses after a certificate change.
+- Invites still work. Use your matching invitation to claim a web reservation. Guests can join a private room with its code after the owner joins. Race control still requires a separate web key.
+- **Require invites** disconnects all guests immediately. Invited riders can stay. Revoking a rider's invitation alone still allows them to return as a guest while public access is on.
+
+For a new server without a web console, set `RIDE_PUBLIC=1` in the Compose environment file before starting it. A public-only server can omit `RIDE_INVITE_HASHES`. Keep `RIDE_TLS_HOST`, the private image reference and the identity volume. The Docker host binding and firewall still determine reachability. Race control saves changes in the identity volume and they take precedence over the environment on restart. With no invites configured, switching off guests leaves access closed until an admin reopens it or you configure invitations.
+
+## Start an invite-only local server
 
 Use Docker Compose v2 or later, Python 3 and a POSIX shell. Obtain the image reference with its SHA-256 digest and sign in to the registry first. Run these commands in this checkout. Use a fresh private directory for each new server.
 

@@ -1,6 +1,6 @@
 # Race control
 
-The optional browser console has two roles. An admin can inspect rooms and scores, pause new rooms, manage organized activities, remove riders and end sessions. A rider can reserve and manage their own rooms. An unclaimed reservation expires after ten minutes. Join first with the matching game invitation and room code.
+The optional browser console has two roles. An admin can change [guest access](../README.md#public-access), inspect rooms and scores, pause new rooms, manage organized activities, remove riders and end sessions. A rider can reserve and manage their own rooms. An unclaimed reservation expires after ten minutes. Join first with the matching game invitation and room code.
 
 Start from the README setup. Keep the same shell variables and Compose project name. Enable this during setup or when there are no riders. This step recreates the service.
 

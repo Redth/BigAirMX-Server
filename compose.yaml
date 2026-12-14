@@ -5,7 +5,8 @@ services:
     command: ["--bind", "0.0.0.0", "--tls"]
     environment:
       RIDE_TLS_HOST: "${RIDE_TLS_HOST:?Set the DNS hostname from your invitations}"
-      RIDE_INVITE_HASHES: "${RIDE_INVITE_HASHES:?Set the playtest invite digests}"
+      RIDE_PUBLIC: "${RIDE_PUBLIC:-0}"
+      RIDE_INVITE_HASHES: "${RIDE_INVITE_HASHES:-}"
     volumes:
       - identity:/app/state
     ports:
